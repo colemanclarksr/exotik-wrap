@@ -24,6 +24,12 @@ Save photos into the `images` folder with these exact names. They show up on the
 | `work-4.jpg` | Chrome delete |
 | `work-5.jpg` | Commercial wrap |
 | `work-6.jpg` | Satin finish |
+| `service-wrap.jpg` | Services row: color change wraps |
+| `service-tint.jpg` | Services row: window tint |
+| `service-partial.jpg` | Services row: partial wraps |
+| `service-chrome.jpg` | Services row: chrome delete |
+| `service-commercial.jpg` | Services row: commercial wraps |
+| `why-1.jpg`, `why-2.jpg` | Two tall photos in the "Why choose" section |
 
 ## How the quote form works
 
