@@ -79,7 +79,10 @@
       radial-gradient(900px 500px at 85% 20%,rgba(255,45,85,.28),transparent 60%),
       radial-gradient(700px 500px at 10% 90%,rgba(255,122,24,.18),transparent 60%),
       linear-gradient(180deg,#0b0b0f,#0e0e14)}
-  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+  .hero.is-sample .car-art,.hero.is-real .car-art{visibility:hidden}
+  .hero.is-sample::after,.hero.is-real::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,15,.92) 0%,rgba(11,11,15,.55) 45%,rgba(11,11,15,.1) 100%)}
+  .hero .wrap{z-index:1}
   .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
   .hero h1{font-size:clamp(40px,6.4vw,78px);margin:16px 0 20px;text-transform:uppercase}
   .hero-line{width:160px;height:3px;background:linear-gradient(90deg,var(--accent),transparent);margin:-4px 0 22px}
@@ -147,9 +150,12 @@
   /* Example vehicle drawings (sit under real photos) */
   .ph,.ph-host{display:flex;align-items:flex-end;justify-content:center}
   .ex-car{width:88%;max-height:78%;margin-bottom:6%}
-  .ex-badge{position:absolute;top:10px;right:10px;z-index:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:10px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+  .ex-badge{position:absolute;top:10px;right:10px;z-index:1;background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:10px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase;padding:3px 8px;border-radius:999px}
   .why-pics .ex-car{width:96%;margin-bottom:14%}
 
+  .is-real .ex-badge{display:none}
+  .is-sample .ex-badge{z-index:3}
+  .tile .tag{z-index:3}
   /* Tint shade picker */
   .tint-box{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:44px}
   .window{position:relative;aspect-ratio:16/10;border-radius:24px 80px 24px 24px;overflow:hidden;border:6px solid #2a2a33;
@@ -268,6 +274,17 @@
     .topbar .hide-sm{display:none}
   }
 </style>
+<script>
+  // Photo order: Jaime's real photo (images/name.jpg), then a sample photo (images/samples/name.jpg), then the drawing.
+  function exSwap(img){
+    if (!img.dataset.tried){ img.dataset.tried = 1; img.src = img.getAttribute('src').replace('images/', 'images/samples/'); }
+    else img.remove();
+  }
+  function exLoad(img){
+    const host = img.parentElement;
+    if (img.dataset.tried) host.classList.add('is-sample'); else host.classList.add('is-real');
+  }
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -312,7 +329,7 @@
 <!-- HERO -->
 <section class="hero" id="top">
   <!-- To use a real photo here, save it as images/hero.jpg -->
-  <img class="hero-img" src="images/hero.jpg" alt="" onerror="this.remove()">
+  <img class="hero-img" src="images/hero.jpg" alt="" onerror="exSwap(this)" onload="exLoad(this)">
   <div class="wrap">
     <div>
       <div class="eyebrow">Raytown · Kansas City · Car Wraps + Window Tint</div>
@@ -365,23 +382,23 @@
   </div>
   <div class="wrap svc-list">
     <div class="svc">
-      <div class="svc-img ph-host" data-car="coupe" data-paint="shift:#ff2d55:#ff9a18" data-finish="gloss" style="background:linear-gradient(160deg,#3a0a1a,#07070b)"><img src="images/service-wrap.jpg" alt="Color change wrap" onerror="this.remove()"></div>
+      <div class="svc-img ph-host" data-car="coupe" data-paint="shift:#ff2d55:#ff9a18" data-finish="gloss" style="background:linear-gradient(160deg,#3a0a1a,#07070b)"><img src="images/service-wrap.jpg" alt="Color change wrap" onerror="exSwap(this)" onload="exLoad(this)"></div>
       <div class="svc-txt"><h3>Full Color Change Wraps</h3><p>Change your whole car's color without a paint job. Gloss, matte, satin, metallic, and color-shift films. It protects the paint under it and can come off later.</p><a href="#quote" class="btn-line">Get a wrap quote</a></div>
     </div>
     <div class="svc rev">
-      <div class="svc-img ph-host" data-car="sedan" data-paint="#f2f2f2" data-finish="gloss" data-tint="dark" style="background:linear-gradient(160deg,#3a3a48,#07070b)"><img src="images/service-tint.jpg" alt="Window tint" onerror="this.remove()"></div>
+      <div class="svc-img ph-host" data-car="sedan" data-paint="#f2f2f2" data-finish="gloss" data-tint="dark" style="background:linear-gradient(160deg,#3a3a48,#07070b)"><img src="images/service-tint.jpg" alt="Window tint" onerror="exSwap(this)" onload="exLoad(this)"></div>
       <div class="svc-txt"><h3>Window Tint</h3><p>Cut heat, glare, and UV rays and get more privacy. Shades from almost clear to limo, windshield strips, and old tint removal.</p><a href="#tint" class="btn-line">See the shades</a></div>
     </div>
     <div class="svc">
-      <div class="svc-img ph-host" data-car="suv" data-paint="#0d0d10" data-finish="gloss" data-stripes="#ff7a18" style="background:linear-gradient(160deg,#4a2208,#07070b)"><img src="images/service-partial.jpg" alt="Partial wrap" onerror="this.remove()"></div>
+      <div class="svc-img ph-host" data-car="suv" data-paint="#0d0d10" data-finish="gloss" data-stripes="#ff7a18" style="background:linear-gradient(160deg,#4a2208,#07070b)"><img src="images/service-partial.jpg" alt="Partial wrap" onerror="exSwap(this)" onload="exLoad(this)"></div>
       <div class="svc-txt"><h3>Partial Wraps + Accents</h3><p>Roofs, hoods, mirrors, racing stripes, and two-tone looks. A big change for a smaller price.</p><a href="#quote" class="btn-line">Get a price</a></div>
     </div>
     <div class="svc rev">
-      <div class="svc-img ph-host" data-car="sedan" data-paint="#1b2c6b" data-finish="matte" data-trim="black" style="background:linear-gradient(160deg,#1a2240,#07070b)"><img src="images/service-chrome.jpg" alt="Chrome delete" onerror="this.remove()"></div>
+      <div class="svc-img ph-host" data-car="sedan" data-paint="#1b2c6b" data-finish="matte" data-trim="black" style="background:linear-gradient(160deg,#1a2240,#07070b)"><img src="images/service-chrome.jpg" alt="Chrome delete" onerror="exSwap(this)" onload="exLoad(this)"></div>
       <div class="svc-txt"><h3>Chrome Delete</h3><p>Black out the window trim, grille, and badges for a clean, murdered-out look.</p><a href="#quote" class="btn-line">Get a price</a></div>
     </div>
     <div class="svc">
-      <div class="svc-img ph-host" data-car="truck" data-paint="#f2f2f2" data-finish="gloss" data-logo="1" style="background:linear-gradient(160deg,#1d1450,#07070b)"><img src="images/service-commercial.jpg" alt="Commercial van wrap" onerror="this.remove()"></div>
+      <div class="svc-img ph-host" data-car="truck" data-paint="#f2f2f2" data-finish="gloss" data-logo="1" style="background:linear-gradient(160deg,#1d1450,#07070b)"><img src="images/service-commercial.jpg" alt="Commercial van wrap" onerror="exSwap(this)" onload="exLoad(this)"></div>
       <div class="svc-txt"><h3>Commercial + Fleet Wraps</h3><p>Turn your work truck or van into a rolling billboard. Logos, lettering, and full printed wraps, with pricing for more than one vehicle.</p><a href="#quote" class="btn-line">Wrap my work truck</a></div>
     </div>
   </div>
@@ -460,12 +477,12 @@
   <div class="wrap">
     <!-- Drop real photos in the images folder named work-1.jpg to work-6.jpg. They show up on their own. -->
     <div class="gallery">
-      <div class="tile big"><div class="ph" data-car="coupe" data-paint="shift:#7a2fd6:#18c8c0" data-finish="gloss" style="background:linear-gradient(160deg,#2a1440,#07070b)"></div><img src="images/work-1.jpg" alt="Full color change wrap by Exotik Wrapz" onerror="this.remove()"><span class="tag">Color Change</span></div>
-      <div class="tile"><div class="ph" data-car="sedan" data-paint="#0d0d10" data-finish="gloss" data-tint="dark" style="background:linear-gradient(160deg,#30303c,#07070b)"></div><img src="images/work-2.jpg" alt="Window tint job" onerror="this.remove()"><span class="tag">Window Tint</span></div>
-      <div class="tile"><div class="ph" data-car="coupe" data-paint="#f2f2f2" data-finish="gloss" data-stripes="#ff2d55" style="background:linear-gradient(160deg,#4a2208,#07070b)"></div><img src="images/work-3.jpg" alt="Partial wrap" onerror="this.remove()"><span class="tag">Partial Wrap</span></div>
-      <div class="tile wide"><div class="ph" data-car="sedan" data-paint="#8c9196" data-finish="satin" data-trim="black" style="background:linear-gradient(160deg,#2b2b36,#07070b)"></div><img src="images/work-4.jpg" alt="Chrome delete" onerror="this.remove()"><span class="tag">Chrome Delete</span></div>
-      <div class="tile wide"><div class="ph" data-car="van" data-paint="#f2f2f2" data-finish="gloss" data-logo="1" style="background:linear-gradient(160deg,#1d1450,#07070b)"></div><img src="images/work-5.jpg" alt="Commercial van wrap" onerror="this.remove()"><span class="tag">Commercial Wrap</span></div>
-      <div class="tile wide"><div class="ph" data-car="suv" data-paint="#3f5a3c" data-finish="satin" data-tint="dark" style="background:linear-gradient(160deg,#0f3a30,#07070b)"></div><img src="images/work-6.jpg" alt="Satin wrap" onerror="this.remove()"><span class="tag">Satin Finish</span></div>
+      <div class="tile big"><div class="ph" data-car="coupe" data-paint="shift:#7a2fd6:#18c8c0" data-finish="gloss" style="background:linear-gradient(160deg,#2a1440,#07070b)"></div><img src="images/work-1.jpg" alt="Full color change wrap by Exotik Wrapz" onerror="exSwap(this)" onload="exLoad(this)"><span class="tag">Color Change</span></div>
+      <div class="tile"><div class="ph" data-car="sedan" data-paint="#0d0d10" data-finish="gloss" data-tint="dark" style="background:linear-gradient(160deg,#30303c,#07070b)"></div><img src="images/work-2.jpg" alt="Window tint job" onerror="exSwap(this)" onload="exLoad(this)"><span class="tag">Window Tint</span></div>
+      <div class="tile"><div class="ph" data-car="coupe" data-paint="#f2f2f2" data-finish="gloss" data-stripes="#ff2d55" style="background:linear-gradient(160deg,#4a2208,#07070b)"></div><img src="images/work-3.jpg" alt="Partial wrap" onerror="exSwap(this)" onload="exLoad(this)"><span class="tag">Partial Wrap</span></div>
+      <div class="tile wide"><div class="ph" data-car="sedan" data-paint="#8c9196" data-finish="satin" data-trim="black" style="background:linear-gradient(160deg,#2b2b36,#07070b)"></div><img src="images/work-4.jpg" alt="Chrome delete" onerror="exSwap(this)" onload="exLoad(this)"><span class="tag">Chrome Delete</span></div>
+      <div class="tile wide"><div class="ph" data-car="van" data-paint="#f2f2f2" data-finish="gloss" data-logo="1" style="background:linear-gradient(160deg,#1d1450,#07070b)"></div><img src="images/work-5.jpg" alt="Commercial van wrap" onerror="exSwap(this)" onload="exLoad(this)"><span class="tag">Commercial Wrap</span></div>
+      <div class="tile wide"><div class="ph" data-car="suv" data-paint="#3f5a3c" data-finish="satin" data-tint="dark" style="background:linear-gradient(160deg,#0f3a30,#07070b)"></div><img src="images/work-6.jpg" alt="Satin wrap" onerror="exSwap(this)" onload="exLoad(this)"><span class="tag">Satin Finish</span></div>
     </div>
   </div>
 </section>
@@ -484,8 +501,8 @@
       </div>
     </div>
     <div class="why-pics">
-      <div class="tile"><div class="ph" data-car="suv" data-paint="#c9a24a" data-finish="satin" data-tint="dark" style="background:linear-gradient(160deg,#3a3020,#07070b)"></div><img src="images/why-1.jpg" alt="Finished car at Exotik Wrapz" onerror="this.remove()"></div>
-      <div class="tile"><div class="ph" data-car="coupe" data-paint="#1a1a1e" data-finish="matte" data-trim="black" data-tint="dark" style="background:linear-gradient(160deg,#3a0a1a,#07070b)"></div><img src="images/why-2.jpg" alt="Wrap install in progress" onerror="this.remove()"></div>
+      <div class="tile"><div class="ph" data-car="suv" data-paint="#c9a24a" data-finish="satin" data-tint="dark" style="background:linear-gradient(160deg,#3a3020,#07070b)"></div><img src="images/why-1.jpg" alt="Finished car at Exotik Wrapz" onerror="exSwap(this)" onload="exLoad(this)"></div>
+      <div class="tile"><div class="ph" data-car="coupe" data-paint="#1a1a1e" data-finish="matte" data-trim="black" data-tint="dark" style="background:linear-gradient(160deg,#3a0a1a,#07070b)"></div><img src="images/why-2.jpg" alt="Wrap install in progress" onerror="exSwap(this)" onload="exLoad(this)"></div>
     </div>
   </div>
 </section>

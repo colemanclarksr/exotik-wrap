@@ -11,6 +11,12 @@ The website for EXOTIK WRAPZ LLC, a car wrap and window tint shop in Raytown, MO
 - `index.html` is the whole site. One file, no setup needed.
 - `images/` is where real photos go.
 
+## Sample photos
+
+`images/samples/` holds AI-made sample photos (made in Canva) so the demo looks finished. They are not Jaime's work, so each one shows an "Example" tag.
+
+When a real photo is added with the same file name in `images/`, the site shows the real photo instead and the tag goes away. Delete `images/samples/` once all real photos are in.
+
 ## How to add real photos
 
 Save photos into the `images` folder with these exact names. They show up on the site on their own.
