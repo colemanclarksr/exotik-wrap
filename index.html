@@ -6,6 +6,9 @@
 <title>Exotik Wrapz | Car Wraps and Window Tint in Raytown, MO</title>
 <meta name="description" content="Exotik Wrapz does custom vinyl car wraps, color changes, commercial wraps, and window tint in Raytown, Missouri, serving the Kansas City area. Call (816) 258-8248 for a free quote.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0b0f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='Arial Black,Arial' font-weight='900' text-anchor='middle' fill='%23ff2d55'%3EX%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Saira:ital,wght@1,800;1,900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,7 +38,7 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{font-family:Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
@@ -46,7 +49,8 @@
   .btn-ghost{border:2px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.04)}
   .btn-ghost:hover{border-color:#fff}
   .eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:13px;font-weight:800;color:var(--accent)}
-  h1,h2,h3{line-height:1.1;font-weight:900;letter-spacing:-.5px}
+  h1,h2,h3,.logo,.f-head{font-family:Saira,"Arial Black",sans-serif;font-style:italic;font-weight:900;line-height:1.05;letter-spacing:-.3px}
+  h2{text-transform:uppercase}
   h2{font-size:clamp(30px,4.2vw,48px);margin:10px 0 14px}
   .lead{color:var(--muted);font-size:18px;max-width:640px}
   section{padding:96px 0}
@@ -59,7 +63,9 @@
   header{position:sticky;top:0;z-index:50;background:rgba(11,11,15,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
   .logo{font-weight:900;font-size:24px;letter-spacing:1px;text-transform:uppercase}
+  .logo{display:flex;align-items:center;gap:10px}
   .logo span{color:var(--accent)}
+  .logo-car{width:54px;height:20px}
   nav ul{display:flex;gap:28px;list-style:none;align-items:center}
   nav a{font-weight:700;color:#d8d8e0;font-size:15px}
   nav a:hover{color:#fff}
@@ -173,8 +179,21 @@
   .map{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:240px}
   .map iframe{width:100%;height:100%;border:0;filter:grayscale(.3) invert(.9) hue-rotate(180deg)}
 
-  footer{padding:50px 0 110px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
-  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer{position:relative;padding:70px 0 40px;color:var(--muted);font-size:15px;
+    background:radial-gradient(700px 300px at 80% 100%,rgba(255,45,85,.12),transparent 70%),#050507;
+    border-top:1px solid rgba(255,45,85,.45)}
+  .f-brand{text-align:center;max-width:640px;margin:0 auto}
+  .f-cars{width:min(340px,80%);margin:0 auto}
+  .f-logo{font-family:Saira,"Arial Black",sans-serif;font-style:italic;font-weight:900;font-size:clamp(40px,7vw,64px);color:#fff;line-height:1;margin:6px 0 16px}
+  .f-logo span{color:var(--accent)}
+  .f-brand p{line-height:1.8}
+  .f-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:56px}
+  .f-head{font-size:28px;color:#fff;text-transform:uppercase;margin-bottom:18px}
+  .f-cols a{display:block;color:#e4e4ea;font-size:16px;padding:9px 0}
+  .f-cols a:hover{color:var(--accent)}
+  .f-bottom{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:13px;text-align:center}
+  .to-top{position:fixed;right:20px;bottom:24px;z-index:55;width:56px;height:56px;border-radius:50%;background:#e9e9ee;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+  .to-top.show{opacity:1;pointer-events:auto}
 
   /* Mobile sticky bar */
   .mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(11,11,15,.96);border-top:1px solid var(--line);padding:10px;gap:10px}
@@ -188,10 +207,14 @@
     nav ul.open{display:flex}
     .menu-btn{display:block}
     .mbar{display:flex}
+    .to-top{bottom:88px}
+    footer{padding-bottom:110px}
   }
   @media (max-width:600px){
     section{padding:70px 0}
     .g3,.g4,.steps,.row,.stats{grid-template-columns:1fr}
+    .f-cols{grid-template-columns:1fr 1fr}
+    .f-cols>div:last-child{grid-column:1/-1}
     .gallery{grid-auto-rows:170px}
     .tile.big{grid-row:span 1}
     .topbar .hide-sm{display:none}
@@ -199,6 +222,17 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="carline" viewBox="0 0 300 100">
+    <g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 76 Q8 58 32 54 L84 46 Q114 20 164 18 L204 20 Q242 24 264 48 L284 54 Q296 58 294 76 L248 76 M200 76 L102 76 M54 76 L12 76"/>
+      <path d="M100 46 Q124 28 162 27 L200 28 Q226 32 242 46 Z"/>
+      <path d="M170 28 L166 46"/>
+      <path d="M258 40 L286 32 L290 40"/>
+      <circle cx="78" cy="76" r="20"/><circle cx="224" cy="76" r="20"/>
+    </g>
+  </symbol>
+</svg>
 
 <div class="topbar">
   <div class="wrap">
@@ -209,7 +243,7 @@
 
 <header>
   <div class="wrap">
-    <a href="#top" class="logo">Exotik <span>Wrapz</span></a>
+    <a href="#top" class="logo"><svg class="logo-car" viewBox="0 0 300 100" aria-hidden="true"><use href="#carline" stroke="#ff2d55"/></svg>Exotik <span>Wrapz</span></a>
     <nav>
       <button class="menu-btn" aria-label="Open menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
       <ul id="nav">
@@ -473,17 +507,49 @@
 
 <footer>
   <div class="wrap">
-    <div>
-      <div class="logo" style="color:#fff">Exotik <span>Wrapz</span></div>
-      <p style="margin-top:8px">Car wraps and window tint in Raytown, MO.<br>Serving Kansas City, Independence, Lee's Summit, Blue Springs, and Grandview.</p>
+    <div class="f-brand">
+      <svg class="f-cars" viewBox="0 0 420 150" aria-hidden="true">
+        <use href="#carline" x="0" y="0" width="300" height="100" stroke="#ffffff"/>
+        <use href="#carline" x="55" y="22" width="300" height="100" stroke="#ff7a18"/>
+        <use href="#carline" x="110" y="44" width="300" height="100" stroke="#ff2d55"/>
+      </svg>
+      <div class="f-logo">Exotik <span>Wrapz.</span></div>
+      <p>Exotik Wrapz is a local wrap and tint shop in Raytown, MO. We change the look of your car with clean vinyl wraps and window tint, done with care and priced straight.</p>
     </div>
-    <div>
-      <p><a href="tel:+18162588248">(816) 258-8248</a></p>
-      <p><a href="mailto:exotikwrapz21@gmail.com">exotikwrapz21@gmail.com</a></p>
-      <p>9208 RT 350 W, Raytown, MO 64133</p>
-      <p style="margin-top:8px">© <span id="yr"></span> EXOTIK WRAPZ LLC</p>
+    <div class="f-cols">
+      <div>
+        <div class="f-head">Quick Links</div>
+        <a href="#top">Home</a>
+        <a href="#services">Services</a>
+        <a href="#tint">Window Tint</a>
+        <a href="#work">Our Gallery</a>
+        <a href="#process">How It Works</a>
+        <a href="#faq">FAQs</a>
+        <a href="#quote">Contact Us</a>
+      </div>
+      <div>
+        <div class="f-head">Services</div>
+        <a href="#services">Full Color Change Wraps</a>
+        <a href="#services">Partial Wraps + Accents</a>
+        <a href="#services">Chrome Delete</a>
+        <a href="#tint">Window Tinting</a>
+        <a href="#services">Commercial Wraps</a>
+        <a href="#services">Light Tint</a>
+        <a href="#services">Wrap Removal</a>
+      </div>
+      <div>
+        <div class="f-head">Contact Us</div>
+        <a href="tel:+18162588248">📞 (816) 258-8248</a>
+        <a href="sms:+18162588248">💬 Text us a photo</a>
+        <a href="mailto:exotikwrapz21@gmail.com">✉️ exotikwrapz21@gmail.com</a>
+        <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=9208+RT+350+W%2C+Raytown%2C+MO+64133">📍 9208 RT 350 W<br>Raytown, MO 64133</a>
+      </div>
     </div>
+    <div class="f-bottom">© <span id="yr"></span> EXOTIK WRAPZ LLC · Serving Raytown, Kansas City, Independence, Lee's Summit, Blue Springs, and Grandview</div>
   </div>
+  <a href="#top" class="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>
+  </a>
 </footer>
 
 <div class="mbar">
@@ -527,6 +593,8 @@
   document.getElementById('sendText').onclick = sendText;
   document.getElementById('sendEmail').onclick = sendEmail;
 
+  const tt=document.querySelector('.to-top');
+  addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 </body>
