@@ -132,8 +132,9 @@
   .small-svcs span{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:999px;font-size:14px;color:#d6d6de}
 
   /* Palette */
-  .pal-car{width:min(720px,100%);margin:34px auto 0;display:block}
-  #palBody{transition:fill .35s}
+  .pal-stage{position:relative;max-width:900px;margin:34px auto 0;aspect-ratio:1400/788;border-radius:16px;overflow:hidden;background:#111;border:1px solid var(--line)}
+  .pal-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+  .pal-stage img.on{opacity:1}
   .swatches{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
   .swatches button{width:46px;height:46px;border-radius:50%;background:var(--c);border:3px solid #2a2a33;cursor:pointer;transition:transform .15s}
   .swatches button:hover{transform:scale(1.1)}
@@ -412,32 +413,26 @@
   <div class="wrap center">
     <div class="eyebrow">Explore the palette</div>
     <h2>Try a <span class="grad">color.</span></h2>
-    <p class="lead">Tap a color to see it on the car. Ask us to bring sample swatches when you come in.</p>
+    <p class="lead">Tap a color to see it on a real car. Ask to see film samples when you come in.</p>
   </div>
   <div class="wrap">
-    <svg class="pal-car" viewBox="0 0 600 260" aria-hidden="true">
-      <ellipse cx="300" cy="232" rx="270" ry="14" fill="#000" opacity=".6"/>
-      <path id="palBody" d="M40 190 Q38 150 80 140 L170 128 Q215 78 290 72 L380 72 Q440 76 490 126 L545 138 Q575 146 572 186 L570 206 L40 206 Z" fill="#ff2d55"/>
-      <path d="M40 190 Q38 150 80 140 L170 128 Q215 78 290 72 L380 72 Q440 76 490 126 L545 138 Q575 146 572 186 L570 206 L40 206 Z" fill="url(#shine)"/>
-      <defs><linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>
-      <path d="M190 128 Q228 88 290 84 L300 84 L300 130 Z" fill="#0c0c12"/>
-      <path d="M314 84 L378 84 Q425 88 462 130 L314 130 Z" fill="#0c0c12"/>
-      <circle cx="150" cy="206" r="40" fill="#111"/><circle cx="150" cy="206" r="22" fill="#3a3a44"/>
-      <circle cx="460" cy="206" r="40" fill="#111"/><circle cx="460" cy="206" r="22" fill="#3a3a44"/>
-    </svg>
+    <div class="pal-stage" id="palStage">
+      <img class="on" src="images/palette/hot-red.jpg" alt="Sports car wrapped in Hot Red" data-k="hot-red">
+      <span class="ex-badge">Example</span>
+    </div>
     <div class="swatches" id="swatches">
-      <button style="--c:#0d0d10" data-c="#0d0d10" data-n="Gloss Black"></button>
-      <button style="--c:#26272b" data-c="#26272b" data-n="Satin Black"></button>
-      <button style="--c:#f2f2f2" data-c="#f2f2f2" data-n="Gloss White"></button>
-      <button style="--c:#8c9196" data-c="#8c9196" data-n="Cement Grey"></button>
-      <button class="on" style="--c:#ff2d55" data-c="#ff2d55" data-n="Hot Red"></button>
-      <button style="--c:#ff7a18" data-c="#ff7a18" data-n="Burnt Orange"></button>
-      <button style="--c:#1fa3ff" data-c="#1fa3ff" data-n="Sky Blue"></button>
-      <button style="--c:#1b2c6b" data-c="#1b2c6b" data-n="Midnight Blue"></button>
-      <button style="--c:#4b5a3a" data-c="#4b5a3a" data-n="Matte Army Green"></button>
-      <button style="--c:#7a2fd6" data-c="#7a2fd6" data-n="Purple Pearl"></button>
-      <button style="--c:#c9a24a" data-c="#c9a24a" data-n="Satin Gold"></button>
-      <button style="--c:#e94fa6" data-c="#e94fa6" data-n="Candy Pink"></button>
+      <button style="--c:#0d0d10" data-c="#0d0d10" data-n="Gloss Black" data-k="gloss-black" aria-label="Gloss Black"></button>
+      <button style="--c:#26272b" data-c="#26272b" data-n="Satin Black" data-k="satin-black" aria-label="Satin Black"></button>
+      <button style="--c:#f2f2f2" data-c="#f2f2f2" data-n="Gloss White" data-k="gloss-white" aria-label="Gloss White"></button>
+      <button style="--c:#8c9196" data-c="#8c9196" data-n="Cement Grey" data-k="cement-grey" aria-label="Cement Grey"></button>
+      <button class="on" style="--c:#ff2d55" data-c="#ff2d55" data-n="Hot Red" data-k="hot-red" aria-label="Hot Red"></button>
+      <button style="--c:#ff7a18" data-c="#ff7a18" data-n="Burnt Orange" data-k="burnt-orange" aria-label="Burnt Orange"></button>
+      <button style="--c:#1fa3ff" data-c="#1fa3ff" data-n="Sky Blue" data-k="sky-blue" aria-label="Sky Blue"></button>
+      <button style="--c:#1b2c6b" data-c="#1b2c6b" data-n="Midnight Blue" data-k="midnight-blue" aria-label="Midnight Blue"></button>
+      <button style="--c:#4b5a3a" data-c="#4b5a3a" data-n="Matte Army Green" data-k="army-green" aria-label="Matte Army Green"></button>
+      <button style="--c:#7a2fd6" data-c="#7a2fd6" data-n="Purple Pearl" data-k="purple-pearl" aria-label="Purple Pearl"></button>
+      <button style="--c:#c9a24a" data-c="#c9a24a" data-n="Satin Gold" data-k="satin-gold" aria-label="Satin Gold"></button>
+      <button style="--c:#e94fa6" data-c="#e94fa6" data-n="Candy Pink" data-k="candy-pink" aria-label="Candy Pink"></button>
     </div>
     <p class="pal-name" id="palName">Hot Red</p>
   </div>
@@ -714,13 +709,24 @@
     el.insertAdjacentHTML('afterbegin', carSVG(el.dataset) + '<span class="ex-badge">Example</span>');
   });
 
-  // Wrap color palette
+  // Wrap color palette: crossfade between real photos of the same car in each color
+  const stage = document.getElementById('palStage');
+  const palImg = {};
+  stage.querySelectorAll('img').forEach(i => palImg[i.dataset.k] = i);
   document.getElementById('swatches').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    document.getElementById('palBody').setAttribute('fill', b.dataset.c);
+    const k = b.dataset.k;
+    if (!palImg[k]) {
+      const img = new Image(); img.src = 'images/palette/' + k + '.jpg'; img.alt = 'Sports car wrapped in ' + b.dataset.n; img.dataset.k = k;
+      stage.insertBefore(img, stage.querySelector('.ex-badge')); palImg[k] = img;
+      img.decode().catch(()=>{}).then(() => show(k));
+    } else show(k);
     document.getElementById('palName').textContent = b.dataset.n;
     document.querySelectorAll('#swatches button').forEach(x => x.classList.toggle('on', x === b));
   });
+  function show(k){ Object.values(palImg).forEach(i => i.classList.toggle('on', i.dataset.k === k)); }
+  // Preload the other colors once the page is idle so taps feel instant
+  addEventListener('load', () => setTimeout(() => document.querySelectorAll('#swatches button').forEach(b => { new Image().src = 'images/palette/' + b.dataset.k + '.jpg'; }), 1500));
 
   // Close mobile menu after a tap
   document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('open')));
